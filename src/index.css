@@ -1,0 +1,134 @@
+/* src/index.css */
+@import "tailwindcss";
+
+/* 🌊 Dolphin Theme Colors */
+@theme {
+  --color-dolphin-50: oklch(98% 0.02 210);
+  --color-dolphin-100: oklch(95% 0.03 210);
+  --color-dolphin-200: oklch(90% 0.05 210);
+  --color-dolphin-300: oklch(85% 0.08 210);
+  --color-dolphin-400: oklch(75% 0.12 210);
+  --color-dolphin-500: oklch(65% 0.15 210);
+  --color-dolphin-600: oklch(55% 0.14 210);
+  --color-dolphin-700: oklch(45% 0.13 210);
+  --color-dolphin-800: oklch(35% 0.12 210);
+  --color-dolphin-900: oklch(25% 0.11 210);
+  --color-dolphin-950: oklch(15% 0.10 210);
+}
+
+/* 🏁 Base Layer */
+@layer base {
+  body { @apply bg-dolphin-50 text-dolphin-900; }
+  .dark body { @apply bg-dolphin-950 text-dolphin-100; }
+}
+
+/* 🧩 Components Layer */
+@layer components {
+  .hovered-text { @apply text-dolphin-600 font-semibold underline-offset-2 transition-all; }
+  .hovered-text:hover { @apply text-dolphin-700 underline; }
+
+  .filled { @apply bg-dolphin-500 text-white font-semibold px-6 py-3 rounded-xl shadow-lg transition-all; }
+  .filled:hover { @apply bg-dolphin-600 shadow-xl scale-105; }
+  .filled:active { @apply scale-95; }
+
+  .outlined { @apply border-2 border-dolphin-500 text-dolphin-500 font-semibold px-6 py-3 rounded-xl bg-transparent transition-all; }
+  .outlined:hover { @apply bg-dolphin-50 text-dolphin-600; }
+
+  .xs { @apply px-3 py-1.5 text-xs; }
+  .sm { @apply px-4 py-2 text-sm; }
+
+  .circle.xs { @apply w-8 h-8 text-sm rounded-full inline-flex items-center justify-center bg-dolphin-500 text-white shadow-md transition-all; }
+  .primary { @apply bg-dolphin-500; }
+
+  .card { @apply bg-white rounded-2xl shadow-lg border border-dolphin-100 p-6 transition-all; }
+  .card:hover { @apply shadow-xl; }
+
+  /* Input Styles */
+  .input-text { @apply relative block w-full; }
+  .input-text label { @apply absolute top-2.5 left-3 text-xs font-medium pointer-events-none transition-all bg-white px-1; }
+  .input-text input:focus + label,
+  .input-text input:not(:placeholder-shown) + label { @apply -top-1 left-2 text-xs text-dolphin-500; }
+  .input-text input { @apply border-none outline-none w-full bg-transparent text-sm text-dolphin-900 py-2 h-8; }
+  .input-text.outlined { @apply pt-3 border border-dolphin-200 rounded-lg; }
+  .input-text.filled { @apply pt-3 bg-dolphin-50 rounded-lg; }
+
+  /* Underline Input Style */
+  .underline { @apply relative block w-full mb-2; position: relative; }
+  .underline::before {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-0.5 bg-dolphin-200 transition-all duration-300 ease-out;
+  }
+  .underline > input,
+  .underline > select,
+  .underline > textarea { @apply border-none outline-none w-full bg-transparent text-sm text-dolphin-900 pb-2 pr-0; }
+  .underline > label { @apply absolute top-0 left-0 text-xs text-dolphin-500 font-medium pointer-events-none transition-all duration-300; }
+  .underline > input:focus + label,
+  .underline > input:not(:placeholder-shown) + label,
+  .underline > select:focus + label,
+  .underline > textarea:focus + label { @apply text-dolphin-500 scale-75 -top-2; }
+
+  .underline:hover::before,
+  .underline > input:focus ~ &::before,
+  .underline > input:not(:placeholder-shown) ~ &::before,
+  .underline > select:focus ~ &::before,
+  .underline > textarea:focus ~ &::before { @apply bg-dolphin-500; }
+
+  input[type="checkbox"] { @apply w-4 h-4 accent-dolphin-500 rounded; }
+   /* Dropdown Container */
+  .dropdown {
+    @apply relative inline-block w-64 cursor-pointer select-none;
+  }
+
+  /* Dropdown Button */
+  .dropdown-button {
+    @apply w-full px-4 py-3 rounded-lg border border-dolphin-400 bg-white text-dolphin-900 text-base font-medium flex justify-between items-center transition-all;
+  }
+  .dark .dropdown-button {
+    @apply bg-dolphin-900 border-dolphin-600 text-dolphin-100;
+  }
+  .dropdown-button:hover {
+    @apply border-dolphin-500 bg-dolphin-50;
+  }
+  .dark .dropdown-button:hover {
+    @apply bg-dolphin-800;
+  }
+
+  /* Dropdown Menu */
+  .dropdown-menu {
+    @apply absolute left-0 right-0 mt-2 bg-white border border-dolphin-200 rounded-lg shadow-lg opacity-0 invisible transform -translate-y-2 transition-all duration-200 ease-out z-50 max-h-60 overflow-y-auto;
+  }
+  .dark .dropdown-menu {
+    @apply bg-dolphin-900 border-dolphin-800;
+  }
+  .dropdown.open .dropdown-menu {
+    @apply opacity-100 visible translate-y-0;
+  }
+
+  /* Dropdown Items */
+  .dropdown-item {
+    @apply px-4 py-2 text-dolphin-900 hover:bg-dolphin-50 hover:text-dolphin-600 transition-all cursor-pointer;
+  }
+  .dark .dropdown-item {
+    @apply text-dolphin-100 hover:bg-dolphin-800 hover:text-dolphin-300;
+  }
+  .dropdown-item.selected {
+    @apply bg-dolphin-200 text-dolphin-700 font-semibold;
+  }
+  .dark .dropdown-item.selected {
+    @apply bg-dolphin-700 text-dolphin-200;
+  }
+
+  /* Multi-select Checkbox inside dropdown */
+  .dropdown-item input[type="checkbox"] {
+    @apply mr-2 accent-dolphin-500 rounded w-4 h-4;
+  }
+  .dropdown-menu-animate { animation: dropdown-fade 0.2s ease-out; }
+}
+
+/* 🌟 Animations */
+@layer utilities {
+  @keyframes dropdown-fade {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+}
